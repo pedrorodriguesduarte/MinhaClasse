@@ -1,0 +1,33 @@
+# Infraestrutura local de desenvolvimento. Em produção estes serviços são gerenciados
+# (Postgres: Neon/Supabase, arquivos: Cloudflare R2, e-mail: Resend).
+name: minhaclasse
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: minhaclasse
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d minhaclasse"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Armazenamento de arquivos (S3/R2) entra na Fase 2 — materiais.
+
+  # Caixa de e-mail falsa: veja os e-mails enviados em http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  pgdata:

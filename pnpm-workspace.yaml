@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Só instala versões publicadas há pelo menos 14 dias (proteção contra pacotes comprometidos)
+minimumReleaseAge: 20160
+
+onlyBuiltDependencies:
+  - "@swc/core"
+  - esbuild
+  - sharp
+  - "@tailwindcss/oxide"

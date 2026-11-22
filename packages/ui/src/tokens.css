@@ -1,0 +1,41 @@
+/*
+ * MinhaClasse · Lousa Clara
+ * Base branca, tinta marinho, azul royal para ação e amarelo marca-texto
+ * só para destacar o que importa (como um aluno grifa a apostila).
+ */
+@theme {
+  --color-ink: #0d1533;
+  --color-ink-soft: #2a3355;
+  --color-muted: #5b6385;
+  --color-subtle: #8a91ad;
+
+  --color-royal: #2d4bf0;
+  --color-royal-strong: #1f3ad1;
+  --color-royal-tint: #e7ecff;
+
+  --color-highlight: #ffd84d;
+  --color-highlight-soft: #fff4c7;
+  --color-highlight-ink: #6b5200;
+
+  --color-paper: #ffffff;
+  --color-surface: #f2f4fa;
+  --color-line: #e2e6f1;
+  --color-line-strong: #cdd3e3;
+
+  --color-success: #12805c;
+  --color-success-tint: #e3f5ee;
+  --color-warning: #a35f00;
+  --color-warning-tint: #fff1db;
+  --color-danger: #c7362f;
+  --color-danger-tint: #fdecea;
+
+  --font-display: var(--font-bricolage), 'Segoe UI', system-ui, sans-serif;
+  --font-sans: var(--font-figtree), 'Segoe UI', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --shadow-pop: 0 1px 2px rgb(13 21 51 / 0.06), 0 12px 32px -12px rgb(13 21 51 / 0.18);
+}

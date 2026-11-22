@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import '@minhaclasse/ui/tokens.css';
+
+/* Componentes do design system ficam em outro pacote: o Tailwind precisa ler as classes de lá. */
+@source '../../../../packages/ui/src';
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight text-balance;
+  }
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-ink);
+  }
+}
+
+/* ---------- Landing ---------- */
+
+/* Papel quadriculado de caderno, que some suavemente nas bordas. */
+.bg-caderno {
+  background-image:
+    linear-gradient(to right, rgb(45 75 240 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(45 75 240 / 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.bg-caderno-fade {
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+}
+.bg-caderno-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Marca-texto que "passa" sobre a palavra quando a página abre. */
+.marker {
+  background-image: linear-gradient(
+    transparent 60%,
+    var(--color-highlight) 60%,
+    var(--color-highlight) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  animation: marker-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.5s forwards;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.06em;
+}
+@keyframes marker-draw {
+  to {
+    background-size: 100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
+
+/* Entrada do hero em CSS puro: visível mesmo antes do JavaScript carregar. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+}
+.bob {
+  animation: bob 5s ease-in-out var(--d, 0s) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .bob {
+    animation: none;
+  }
+}
